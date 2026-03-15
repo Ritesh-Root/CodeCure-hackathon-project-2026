@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Cure Hackathon — Real Hospitals. Real Problems. Real Impact.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal-50: #f0fdfa;
+            --teal-100: #ccfbf1;
+            --teal-200: #99f6e4;
+            --teal-300: #5eead4;
+            --teal-400: #2dd4bf;
+            --teal-500: #14b8a6;
+            --teal-600: #0d9488;
+            --teal-700: #0f766e;
+            --teal-800: #115e59;
+            --teal-900: #134e4a;
+
+            --indigo-50: #eef2ff;
+            --indigo-100: #e0e7ff;
+            --indigo-400: #818cf8;
+            --indigo-500: #6366f1;
+            --indigo-600: #4f46e5;
+
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+            --slate-950: #020617;
+
+            --emerald-400: #34d399;
+            --emerald-500: #10b981;
+            --amber-400: #fbbf24;
+            --amber-500: #f59e0b;
+            --rose-400: #fb7185;
+            --rose-500: #f43f5e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--slate-950);
+            color: var(--slate-100);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(13, 148, 136, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+            animation: auroraMove 20s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes auroraMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(1deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(13, 148, 136, 0.15);
+            border: 1px solid rgba(13, 148, 136, 0.3);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--teal-300);
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--teal-400);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.4); }
+            50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(45, 212, 191, 0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--teal-300), var(--indigo-400), var(--emerald-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--slate-400);
+            max-width: 640px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-subtitle strong {
+            color: var(--slate-200);
+            font-weight: 500;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--teal-600), var(--teal-500));
+            color: white;
+            box-shadow: 0 4px 24px rgba(13, 148, 136, 0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(13, 148, 136, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--slate-200);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, var(--teal-300), var(--indigo-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--slate-500);
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--teal-400);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--slate-400);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* How It Works */
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .pipeline-step {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .pipeline-step:hover {
+            border-color: rgba(13, 148, 136, 0.3);
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(99, 102, 241, 0.04));
+            transform: translateY(-4px);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0 auto 1.25rem;
+        }
+
+        .step-1 .step-number { background: rgba(13, 148, 136, 0.15); color: var(--teal-400); }
+        .step-2 .step-number { background: rgba(99, 102, 241, 0.15); color: var(--indigo-400); }
+        .step-3 .step-number { background: rgba(245, 158, 11, 0.15); color: var(--amber-400); }
+        .step-4 .step-number { background: rgba(16, 185, 129, 0.15); color: var(--emerald-400); }
+
+        .pipeline-step h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .pipeline-step p {
+            font-size: 0.9rem;
+            color: var(--slate-400);
+            line-height: 1.6;
+        }
+
+        /* Problem Tracks */
+        .tracks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .track-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .track-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .track-card:nth-child(1)::before { background: linear-gradient(90deg, var(--teal-500), var(--teal-300)); }
+        .track-card:nth-child(2)::before { background: linear-gradient(90deg, var(--indigo-500), var(--indigo-400)); }
+        .track-card:nth-child(3)::before { background: linear-gradient(90deg, var(--rose-500), var(--rose-400)); }
+        .track-card:nth-child(4)::before { background: linear-gradient(90deg, var(--amber-500), var(--amber-400)); }
+        .track-card:nth-child(5)::before { background: linear-gradient(90deg, var(--emerald-500), var(--emerald-400)); }
+
+        .track-card:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .track-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .track-card:nth-child(1) .track-icon { background: rgba(13, 148, 136, 0.12); }
+        .track-card:nth-child(2) .track-icon { background: rgba(99, 102, 241, 0.12); }
+        .track-card:nth-child(3) .track-icon { background: rgba(244, 63, 94, 0.12); }
+        .track-card:nth-child(4) .track-icon { background: rgba(245, 158, 11, 0.12); }
+        .track-card:nth-child(5) .track-icon { background: rgba(16, 185, 129, 0.12); }
+
+        .track-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .track-card p {
+            font-size: 0.92rem;
+            color: var(--slate-400);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .track-tag {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--slate-300);
+            margin-right: 0.4rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Evaluation */
+        .eval-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .eval-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .eval-card:hover {
+            border-color: rgba(13, 148, 136, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .eval-percent {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .eval-card:nth-child(1) .eval-percent { color: var(--teal-400); }
+        .eval-card:nth-child(2) .eval-percent { color: var(--indigo-400); }
+        .eval-card:nth-child(3) .eval-percent { color: var(--amber-400); }
+        .eval-card:nth-child(4) .eval-percent { color: var(--emerald-400); }
+        .eval-card:nth-child(5) .eval-percent { color: var(--rose-400); }
+
+        .eval-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .eval-card p {
+            font-size: 0.82rem;
+            color: var(--slate-500);
+            line-height: 1.5;
+        }
+
+        /* Pilot Program */
+        .pilot-section {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.06), rgba(13, 148, 136, 0.06));
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 28px;
+            padding: 4rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pilot-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--teal-500), var(--indigo-500), var(--emerald-500));
+        }
+
+        .pilot-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .pilot-feature {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .pilot-feature-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 12px;
+            background: rgba(13, 148, 136, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--teal-400);
+            font-size: 1.1rem;
+        }
+
+        .pilot-feature h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .pilot-feature p {
+            font-size: 0.85rem;
+            color: var(--slate-400);
+            line-height: 1.5;
+        }
+
+        /* Eligibility */
+        .eligibility-banner {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(245, 158, 11, 0.03));
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 16px;
+            padding: 2rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .eligibility-icon {
+            font-size: 2rem;
+            min-width: 48px;
+            text-align: center;
+        }
+
+        .eligibility-banner h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--amber-400);
+            margin-bottom: 0.35rem;
+        }
+
+        .eligibility-banner p {
+            font-size: 0.9rem;
+            color: var(--slate-400);
+            line-height: 1.6;
+        }
+
+        /* Partners CTA */
+        .partners-cta {
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .partners-cta h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .partners-cta p {
+            color: var(--slate-400);
+            font-size: 1.05rem;
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .partner-checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: left;
+        }
+
+        .partner-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: var(--slate-300);
+        }
+
+        .partner-item .check {
+            color: var(--teal-400);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--slate-600);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--teal-500);
+            text-decoration: none;
+        }
+
+        /* Scroll animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .tracks {
+                grid-template-columns: 1fr;
+            }
+
+            .eligibility-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .pilot-section {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="badge"><span class="dot"></span> Health Tech Hackathon</div>
+        <h1>
+            <span class="gradient-text">Code Cure</span><br>
+            Hackathon
+        </h1>
+        <p class="hero-subtitle">
+            Real hospitals present <strong>real challenges</strong>. You build the prototype.
+            Winners <strong>pilot their solutions</strong> in production.
+        </p>
+        <div class="hero-cta">
+            <a href="#tracks" class="btn btn-primary">View Problem Tracks</a>
+            <a href="#participate" class="btn btn-secondary">How It Works</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">3-5</div>
+                <div class="stat-label">Partner Hospitals</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Problem Tracks</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">4wk</div>
+                <div class="stat-label">Pilot Program</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="participate">
+        <div class="section-header fade-up">
+            <div class="section-label">The Model</div>
+            <h2 class="section-title">From Prototype to Production</h2>
+            <p class="section-desc">Code Cure isn't just another hackathon. It's a pipeline that turns weekend prototypes into deployed solutions.</p>
+        </div>
+        <div class="pipeline fade-up">
+            <div class="pipeline-step step-1">
+                <div class="step-number">01</div>
+                <h3>Problem Briefs</h3>
+                <p>Partner hospitals present real operational challenges with 10-minute briefs and live Q&A.</p>
+            </div>
+            <div class="pipeline-step step-2">
+                <div class="step-number">02</div>
+                <h3>Build</h3>
+                <p>Teams choose a track and develop a working prototype with clean, documented code.</p>
+            </div>
+            <div class="pipeline-step step-3">
+                <div class="step-number">03</div>
+                <h3>Demo Day</h3>
+                <p>Present your solution to a panel of judges including healthcare professionals.</p>
+            </div>
+            <div class="pipeline-step step-4">
+                <div class="step-number">04</div>
+                <h3>Pilot</h3>
+                <p>Top teams enter a 4-week pilot with partner hospitals using real data and staff feedback.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Tracks -->
+    <section id="tracks">
+        <div class="section-header fade-up">
+            <div class="section-label">Problem Tracks</div>
+            <h2 class="section-title">Real Challenges from Real Hospitals</h2>
+            <p class="section-desc">Each track is sourced directly from our healthcare partners. Pick the problem that moves you.</p>
+        </div>
+        <div class="tracks fade-up">
+            <div class="track-card">
+                <div class="track-icon">&#128197;</div>
+                <h3>Patient Scheduling Optimization</h3>
+                <p>Hospitals lose hours daily to no-shows, overbooking, and uneven load. Build a smart scheduling system that reduces wait times and optimizes resource allocation.</p>
+                <span class="track-tag">Operations</span>
+                <span class="track-tag">AI/ML</span>
+                <span class="track-tag">UX</span>
+            </div>
+            <div class="track-card">
+                <div class="track-icon">&#128138;</div>
+                <h3>Medication Adherence Tracking</h3>
+                <p>Missed doses and wrong medications cause preventable readmissions. Build a tracking system that works for elderly patients with multilingual support.</p>
+                <span class="track-tag">Mobile</span>
+                <span class="track-tag">Accessibility</span>
+                <span class="track-tag">Notifications</span>
+            </div>
+            <div class="track-card">
+                <div class="track-icon">&#128187;</div>
+                <h3>Telehealth Accessibility</h3>
+                <p>Virtual care remains out of reach for patients with limited tech literacy or poor connectivity. Build a solution for underserved populations.</p>
+                <span class="track-tag">Low-bandwidth</span>
+                <span class="track-tag">Voice-first</span>
+                <span class="track-tag">Regional Languages</span>
+            </div>
+            <div class="track-card">
+                <div class="track-icon">&#128202;</div>
+                <h3>Clinical Data & Reporting</h3>
+                <p>Staff spend hours compiling patient data into compliance reports. Automate reporting while maintaining data privacy and interoperability.</p>
+                <span class="track-tag">Automation</span>
+                <span class="track-tag">Compliance</span>
+                <span class="track-tag">Data</span>
+            </div>
+            <div class="track-card">
+                <div class="track-icon">&#127973;</div>
+                <h3>ER Triage Support</h3>
+                <p>Emergency rooms struggle with patient flow during peak hours. Build a decision-support tool that helps prioritize critical cases in real-time.</p>
+                <span class="track-tag">Real-time</span>
+                <span class="track-tag">Decision Support</span>
+                <span class="track-tag">Critical Care</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evaluation Criteria -->
+    <section>
+        <div class="section-header fade-up">
+            <div class="section-label">Judging</div>
+            <h2 class="section-title">Evaluation Criteria</h2>
+            <p class="section-desc">We weight real-world fit over flashy demos. Can a hospital actually use this?</p>
+        </div>
+        <div class="eval-grid fade-up">
+            <div class="eval-card">
+                <div class="eval-percent">25%</div>
+                <h4>Problem-Solution Fit</h4>
+                <p>How well does the prototype address the hospital's actual challenge?</p>
+            </div>
+            <div class="eval-card">
+                <div class="eval-percent">25%</div>
+                <h4>Technical Quality</h4>
+                <p>Code quality, architecture, scalability, and completeness.</p>
+            </div>
+            <div class="eval-card">
+                <div class="eval-percent">20%</div>
+                <h4>Innovation</h4>
+                <p>Creative and original approach to solving the problem.</p>
+            </div>
+            <div class="eval-card">
+                <div class="eval-percent">20%</div>
+                <h4>Deployability</h4>
+                <p>How realistic is it to move from prototype to production?</p>
+            </div>
+            <div class="eval-card">
+                <div class="eval-percent">10%</div>
+                <h4>Documentation</h4>
+                <p>Clear README, code comments, and technical write-up.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilot Program -->
+    <section>
+        <div class="pilot-section fade-up">
+            <div class="section-label">What Makes Us Different</div>
+            <h2 class="section-title">The Post-Hackathon Pilot Program</h2>
+            <p class="section-desc">The hackathon is just the beginning. Top teams continue building with real hospital support.</p>
+            <div class="pilot-features">
+                <div class="pilot-feature">
+                    <div class="pilot-feature-icon">&#127942;</div>
+                    <div>
+                        <h4>Top 3 Per Track</h4>
+                        <p>Invited to a 4-week pilot program with partner hospitals.</p>
+                    </div>
+                </div>
+                <div class="pilot-feature">
+                    <div class="pilot-feature-icon">&#128202;</div>
+                    <div>
+                        <h4>Real Data Access</h4>
+                        <p>Partner hospitals provide anonymized data for testing and iteration.</p>
+                    </div>
+                </div>
+                <div class="pilot-feature">
+                    <div class="pilot-feature-icon">&#129309;</div>
+                    <div>
+                        <h4>Staff Feedback</h4>
+                        <p>Healthcare professionals guide your iterations with real-world input.</p>
+                    </div>
+                </div>
+                <div class="pilot-feature">
+                    <div class="pilot-feature-icon">&#128640;</div>
+                    <div>
+                        <h4>Production Path</h4>
+                        <p>Successful pilots can lead to continued partnerships or full adoption.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Eligibility Banner -->
+        <div class="eligibility-banner fade-up">
+            <div class="eligibility-icon">&#9888;&#65039;</div>
+            <div>
+                <h4>Facing Eligibility Issues?</h4>
+                <p>All participants are welcome. If you face any issues with the standard registration process, don't worry — a <strong>Google Form</strong> will be available for alternate submission. No one gets left out.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Healthcare Partners -->
+    <section class="partners-cta">
+        <div class="fade-up">
+            <div class="section-label">For Hospitals & Clinics</div>
+            <h2>Want to Present a Challenge?</h2>
+            <p>Partner with Code Cure to get fresh prototypes for your operational pain points — at zero cost.</p>
+            <div class="partner-checklist">
+                <div class="partner-item"><span class="check">&#10003;</span> A clearly defined operational pain point</div>
+                <div class="partner-item"><span class="check">&#10003;</span> One staff member for Q&A during the event</div>
+                <div class="partner-item"><span class="check">&#10003;</span> Willingness to support a 4-week pilot</div>
+                <div class="partner-item"><span class="check">&#10003;</span> Anonymized sample data or workflows</div>
+            </div>
+            <a href="#" class="btn btn-primary">Become a Partner</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Code Cure Hackathon &mdash; Real Hospitals. Real Problems. Real Impact.</p>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
